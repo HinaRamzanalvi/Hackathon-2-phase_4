@@ -1,0 +1,20 @@
+# Minikube specific values for todo-chatbot.
+
+ingress:
+  hosts:
+    - host: todo.minikube
+      paths:
+        - path: /api
+          pathType: Prefix
+          backendService: backend
+          backendPort: 8000
+        - path: /
+          pathType: Prefix
+          backendService: frontend
+          backendPort: 3000
+
+environment:
+  frontend:
+    NEXT_PUBLIC_API_URL: "http://todo.minikube/api"
+  backend:
+    ALLOWED_ORIGINS: "http://todo.minikube,http://localhost,http://localhost:3000,http://frontend-service.todo-app.svc.cluster.local"

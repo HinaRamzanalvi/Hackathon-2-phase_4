@@ -1,0 +1,5 @@
+apiVersion: v2
+name: todo-chatbot
+description: A Helm chart for deploying the Todo AI Chatbot application to Kubernetes.
+version: 0.1.0
+appVersion: "1.0"

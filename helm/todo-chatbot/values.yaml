@@ -1,0 +1,40 @@
+replicaCount:
+  frontend: 1
+  backend: 1
+
+image:
+  frontend:
+    repository: todo-frontend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  backend:
+    repository: todo-backend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+
+service:
+  frontend:
+    type: ClusterIP
+    port: 3000
+  backend:
+    type: ClusterIP
+    port: 8000
+
+environment:
+  frontend:
+    NEXT_PUBLIC_API_URL: "http://todo-chatbot-backend:8000"
+  backend:
+    secretName: todo-secrets
+
+# Service Account configuration
+serviceAccount:
+  create: true
+  name: ""
+
+podAnnotations: {}
+podSecurityContext: {}
+securityContext: {}
+imagePullSecrets: []
+nodeSelector: {}
+tolerations: []
+affinity: {}
